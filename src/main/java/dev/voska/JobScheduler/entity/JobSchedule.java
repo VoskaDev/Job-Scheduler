@@ -14,7 +14,7 @@ import java.util.UUID;
 @Table(name = "job_schedules")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
 public class JobSchedule {
 
     @Id

@@ -19,7 +19,7 @@ import java.util.UUID;
 @Table(name = "jobs")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class Job {
 
     @Id
