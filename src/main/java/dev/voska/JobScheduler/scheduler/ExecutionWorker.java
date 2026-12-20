@@ -1,6 +1,7 @@
 package dev.voska.JobScheduler.scheduler;
 
 import dev.voska.JobScheduler.repository.JobExecutionRepository;
+import dev.voska.JobScheduler.service.ExecutionClaimService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +22,7 @@ public class ExecutionWorker {
 
     private final JobExecutionRepository jobExecutionRepository;
     private final ThreadPoolTaskExecutor jobTaskExecutor;
+    private final ExecutionClaimService executionClaimService;
     @Value("${scheduler.worker.batch-size}")
     private int batchSize;
 
@@ -32,6 +34,9 @@ public class ExecutionWorker {
         for (UUID jobExecutionId : jobExecutionIds){
             try {
                 jobTaskExecutor.execute(() -> {
+                    if (!executionClaimService.claim(jobExecutionId))
+                        return;
+
                     String threadName = Thread.currentThread().getName();
                     log.info("Execution ID: {}, running thread: {} ", jobExecutionId, threadName);
                 });
