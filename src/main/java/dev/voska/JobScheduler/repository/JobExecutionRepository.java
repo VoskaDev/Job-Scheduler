@@ -8,5 +8,5 @@ import java.util.UUID;
 
 public interface JobExecutionRepository extends JpaRepository<JobExecution, UUID> {
 
-    List<JobExecution> findByJobIdOrderByScheduledAtDesc(UUID jobId);
+    List<JobExecution> findByJobIdAndJobClientApplicationIdOrderByScheduledAtDesc(UUID jobId, UUID clientApplicationId);
 }

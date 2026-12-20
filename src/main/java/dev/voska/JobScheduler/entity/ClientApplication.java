@@ -17,7 +17,7 @@ import java.util.UUID;
 @Table(name = "client_applications")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PUBLIC)
 public class ClientApplication {
 
     @Id

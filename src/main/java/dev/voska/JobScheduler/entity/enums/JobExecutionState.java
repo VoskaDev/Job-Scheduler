@@ -4,5 +4,6 @@ public enum JobExecutionState {
     QUEUED,
     RUNNING,
     SUCCESS,
-    FAILED
+    FAILED,
+    SKIPPED
 }

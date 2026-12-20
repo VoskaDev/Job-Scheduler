@@ -7,9 +7,12 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface JobScheduleRepository extends JpaRepository<JobSchedule, UUID> {
+
+    Optional<JobSchedule> findByIdAndJobClientApplicationId(UUID id, UUID clientApplicationId);
 
     @Query("""
             SELECT schedule FROM JobSchedule schedule
