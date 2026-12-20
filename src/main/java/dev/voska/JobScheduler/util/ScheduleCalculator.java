@@ -28,15 +28,17 @@ public class ScheduleCalculator {
             case FIXED_INTERVAL -> request.executeAt() != null
                     ? request.executeAt()
                     : Instant.now().plusSeconds(request.intervalSeconds());
-            case CRON -> {
-                ZoneId timezone = ZoneId.of(request.timezone());
-                ZonedDateTime nextExecutionAt = CronExpression.parse(request.cronExpression())
-                        .next(Instant.now().atZone(timezone));
-                if (nextExecutionAt == null) {
-                    throw new IllegalArgumentException("Cron expression has no next execution time");
-                }
-                yield nextExecutionAt.toInstant();
-            }
+            case CRON -> calculateNextCronExecutionAt(
+                    request.cronExpression(), request.timezone(), Instant.now());
         };
+    }
+
+    public static Instant calculateNextCronExecutionAt(String expression, String timezone, Instant after) {
+        ZoneId zone = ZoneId.of(timezone);
+        ZonedDateTime next = CronExpression.parse(expression).next(after.atZone(zone));
+        if (next == null) {
+            throw new IllegalArgumentException("Cron expression has no next execution time");
+        }
+        return next.toInstant();
     }
 }
